@@ -1,0 +1,47 @@
+{
+  "name": "dsh-reavideo",
+  "version": "0.1.0",
+  "description": "DSH rea-video 侧栏：在 DSH 右侧 Sidebar 的「更多工具」里打开 rea-video（视频拆片 / 制作方法取证 CLI），免切换窗口；附带连通性探测、可切换的本地反向代理与设置卡片。零运行时依赖。",
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json",
+    "./cordis.patch.yml": "./cordis.patch.yml"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "lib",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "rea-video",
+    "sidebar",
+    "cli"
+  ],
+  "license": "MIT",
+  "author": "WREQI",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/WREQI/rea-video.git",
+    "directory": "plugins/dshReavideo"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-runtime"
+      ]
+    }
+  }
+}

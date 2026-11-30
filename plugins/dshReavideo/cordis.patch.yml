@@ -1,0 +1,14 @@
+# dsh-reavideo 的 bundle patch 层。
+#
+# package.json 的 `dsh.bundle.patch` 指向这个文件：DSH 的 loader 会把它插进 profile 的
+# 组合树（在 bundle 层之后、用户自己的 cordis.patch.yml 之前）。
+#
+# 要点：
+#   - 顶层是 YAML 数组；`insert` 追加一行。
+#   - `name` 必须与安装的包名完全一致，否则 loader 只 warn 然后跳过——
+#     现象是「装了但没生效、也不报错」。
+#   - 这里刻意不写 `config`：所有可调项走 `$DSH_HOME/dsh-reavideo.json`
+#     （界面设置卡片会写它），改完刷新页面即生效，不必重启 DSH。
+- insert:
+    - id: dsh-reavideo
+      name: dsh-reavideo
