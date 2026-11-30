@@ -170,6 +170,27 @@ window.__ModuleLoader__.load({
       }
     }
 
+    /** 「更多工具」行：英文名后面跟灰色中文备注。 */
+    function moreMenuLabel(name, remark) {
+      return h(
+        'span',
+        { style: { display: 'inline-flex', alignItems: 'baseline', gap: '6px', minWidth: 0 } },
+        name,
+        h(
+          'span',
+          {
+            style: {
+              color: 'var(--dsw-alias-label-tertiary, var(--dsw-alias-label-secondary, #8b8b8b))',
+              fontSize: '12px',
+              fontWeight: 400,
+              opacity: 0.88,
+            },
+          },
+          remark,
+        ),
+      )
+    }
+
     /** 「更多工具」菜单里的一行；点了先关菜单再动作。 */
     function ReavideoMoreRow(props) {
       var onDismiss = typeof props.onDismiss === 'function' ? props.onDismiss : function () {}
@@ -184,7 +205,7 @@ window.__ModuleLoader__.load({
               openReavideo()
             },
           },
-          'rea-video',
+          moreMenuLabel('rea-video', '视频拆片 CLI'),
         )
       }
       return h(
@@ -204,7 +225,7 @@ window.__ModuleLoader__.load({
           },
         },
         icon,
-        'rea-video',
+        moreMenuLabel('rea-video', '视频拆片 CLI'),
       )
     }
 
